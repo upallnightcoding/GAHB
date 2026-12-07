@@ -1,0 +1,100 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace GAHB
+{
+    public class GeneratedMazeCntrl : MonoBehaviour
+    {
+        [Header("Parameters")]
+        [SerializeField] private GameObject mazeCellPrefab = null;
+        [SerializeField] private TheAwakeningSO mazeData = null;
+
+        private MazeGenerator mazeGenerator = null;
+        private CellCntrl prevCellCntrl = null;
+        private MazeCell prevMazeCell = null;
+
+        private float size;
+
+        void Start()
+        {
+            size = mazeData.sizePlatform;
+
+            mazeGenerator = new MazeGenerator(5, 5);
+            MazeObject maze = mazeGenerator.GenerateMaze();
+            //mazeGenerator.TraverseMaze(RenderMaze);
+
+            prevMazeCell = null;
+            mazeGenerator.TraversePath(RenderTestPath);
+            
+            prevMazeCell = null;
+            //mazeGenerator.TraversePath(GenerateWorld);
+        }
+
+        private void GenerateWorld(MazeCell mazeCell, PathRenderType pathType)
+        {
+            Vector3 position = new(mazeCell.Col * size, 0.0f, mazeCell.Row * size);
+
+            if (prevMazeCell == null)
+            {
+                Instantiate(mazeData.prefabStart, position, Quaternion.identity);
+                prevMazeCell = mazeCell;
+            }
+            else
+            {
+                if (mazeCell.IsPathEndingCell())
+                {
+                    Instantiate(mazeData.prefabEnd, position, Quaternion.identity);
+                }
+                else
+                {
+                    TheAwakeningSO.PrefabPositionRecord record;
+                    int prevDir = (int)mazeCell.BackwardPathDirection;
+                    int nextDir = (int)mazeCell.ForwardPathDirection;
+                    int directionCode = prevDir + nextDir;
+
+                    switch (pathType)
+                    {
+                        case PathRenderType.PATH:
+                            record = mazeData.GetPrefabPosition(directionCode);
+                            Instantiate(record.prefab, position, Quaternion.Euler(0.0f, record.yRotation, 0.0f));
+                            break;
+                        case PathRenderType.ARENA:
+                            //Instantiate(mazeData.arenaPrefab, position, Quaternion.Euler(0.0f, 0.0f, 0.0f));
+                            record = mazeData.GetArenaPrefabPosition(directionCode);
+                            Instantiate(record.prefab, position, Quaternion.Euler(0.0f, record.yRotation, 0.0f));
+                            break;
+                    }
+
+                }
+            }
+
+        }
+
+        private void RenderTestPath(MazeCell mazeCell, PathRenderType pathType)
+        {
+            Vector3 position = new (mazeCell.Col, 0, mazeCell.Row);
+
+            GameObject cell = Instantiate(mazeCellPrefab, position, Quaternion.identity);
+            CellCntrl cellCntrl = cell.GetComponent<CellCntrl>();
+            cellCntrl.SetupWalls(mazeCell);
+
+            if (prevMazeCell != null)
+            {
+                prevCellCntrl.SetText(prevMazeCell.ForwardPathDirection.ToString());    
+            }
+
+            prevCellCntrl = cellCntrl;
+            prevMazeCell = mazeCell;
+        }
+
+        private void RenderMaze(MazeCell mazeCell)
+        {
+            Vector3 position = new (mazeCell.Col, 0, mazeCell.Row);
+
+            GameObject cell = Instantiate(mazeCellPrefab, position, Quaternion.identity);
+            CellCntrl cellCntrl = cell.GetComponent<CellCntrl>();
+            cellCntrl.SetupWalls(mazeCell);
+        }
+    }
+}

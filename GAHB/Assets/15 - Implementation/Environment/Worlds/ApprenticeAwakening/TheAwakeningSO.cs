@@ -23,39 +23,32 @@ namespace GAHB
            public float yRotation;
         }
 
-        [SerializeField] private List<PrefabPositionRecord> prefabPositions = new List<PrefabPositionRecord>();
-        [SerializeField] private List<PrefabPositionRecord> prefabArenaPositions = new List<PrefabPositionRecord>();
+        [SerializeField] private List<PrefabPositionRecord> prefabList = new List<PrefabPositionRecord>();
+        //[SerializeField] private List<PrefabPositionRecord> prefabArenaPositions = new List<PrefabPositionRecord>();
+
+        [SerializeField] private List<GameObject> thicketList = new List<GameObject>();
 
         private Dictionary<int, PrefabPositionRecord> prefabPositionDict = null;
-        private Dictionary<int, PrefabPositionRecord> prefabArenaPositionDict = null;
+        //private Dictionary<int, PrefabPositionRecord> prefabArenaPositionDict = null;
 
         private void OnEnable()
         {
-            LoadPathMap();
-            LoadArenaMap();
+            prefabPositionDict = CreateDictionary(prefabList);
         }
 
-        private void LoadPathMap()
+        private Dictionary<int, PrefabPositionRecord> CreateDictionary(List<PrefabPositionRecord> prefabList)
         {
-            prefabPositionDict = new Dictionary<int, PrefabPositionRecord>();
+            Dictionary<int, PrefabPositionRecord>  prefabDict = new Dictionary<int, PrefabPositionRecord>();
 
-            foreach (var record in prefabPositions)
+            foreach (var record in prefabList)
             {
-                prefabPositionDict[record.directionCode] = record;
+                prefabDict[record.directionCode] = record;
             }
+
+            return (prefabDict);
         }
 
-        private void LoadArenaMap()
-        {
-            prefabArenaPositionDict = new Dictionary<int, PrefabPositionRecord>();
-
-            foreach (var record in prefabArenaPositions)
-            {
-                prefabArenaPositionDict[record.directionCode] = record;
-            }
-        }
-
-        public PrefabPositionRecord GetPrefabPosition(int directionCode)
+        public PrefabPositionRecord GetPrefab(int directionCode)
         {
             if (prefabPositionDict.TryGetValue(directionCode, out PrefabPositionRecord record))
             {
@@ -69,7 +62,7 @@ namespace GAHB
             return new PrefabPositionRecord();
         }
 
-        public PrefabPositionRecord GetArenaPrefabPosition(int directionCode)
+        /*public PrefabPositionRecord GetArenaPrefabPosition(int directionCode)
         {
             if (prefabArenaPositionDict.TryGetValue(directionCode, out PrefabPositionRecord record))
             {
@@ -81,6 +74,6 @@ namespace GAHB
             }
 
             return new PrefabPositionRecord();
-        }
+        }*/
     }
 }

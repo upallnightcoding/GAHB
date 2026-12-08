@@ -25,10 +25,10 @@ namespace GAHB
             //mazeGenerator.TraverseMaze(RenderMaze);
 
             prevMazeCell = null;
-            mazeGenerator.TraversePath(RenderTestPath);
+            //mazeGenerator.TraversePath(RenderTestPath);
             
             prevMazeCell = null;
-            //mazeGenerator.TraversePath(GenerateWorld);
+            mazeGenerator.TraversePath(GenerateWorld);
         }
 
         private void GenerateWorld(MazeCell mazeCell, PathRenderType pathType)
@@ -53,17 +53,19 @@ namespace GAHB
                     int nextDir = (int)mazeCell.ForwardPathDirection;
                     int directionCode = prevDir + nextDir;
 
+                    Debug.Log($"Direction Code: {directionCode}");
+
                     switch (pathType)
                     {
                         case PathRenderType.PATH:
-                            record = mazeData.GetPrefabPosition(directionCode);
-                            Instantiate(record.prefab, position, Quaternion.Euler(0.0f, record.yRotation, 0.0f));
-                            break;
                         case PathRenderType.ARENA:
-                            //Instantiate(mazeData.arenaPrefab, position, Quaternion.Euler(0.0f, 0.0f, 0.0f));
-                            record = mazeData.GetArenaPrefabPosition(directionCode);
+                            record = mazeData.GetPrefab(directionCode);
                             Instantiate(record.prefab, position, Quaternion.Euler(0.0f, record.yRotation, 0.0f));
                             break;
+                        //case PathRenderType.ARENA:
+                          //  record = mazeData.GetArenaPrefabPosition(directionCode);
+                            //Instantiate(record.prefab, position, Quaternion.Euler(0.0f, record.yRotation, 0.0f));
+                            //break;
                     }
 
                 }
@@ -75,7 +77,10 @@ namespace GAHB
         {
             Vector3 position = new (mazeCell.Col, 0, mazeCell.Row);
 
-            GameObject cell = Instantiate(mazeCellPrefab, position, Quaternion.identity);
+            GameObject cell = Instantiate(mazeCellPrefab, gameObject.transform);
+            cell.transform.position = position;
+            cell.transform.rotation = Quaternion.identity;
+
             CellCntrl cellCntrl = cell.GetComponent<CellCntrl>();
             cellCntrl.SetupWalls(mazeCell);
 

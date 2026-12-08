@@ -12,9 +12,36 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51956da58c096e249afd8da3ba4876fd, type: 3}
   m_Name: TheAwakeningSO
   m_EditorClassIdentifier: Assembly-CSharp::GAHB.TheAwakeningSO
-  prefabStart: {fileID: 0}
-  prefabEnd: {fileID: 0}
-  sizePlatform: 42
-  arenaPrefab: {fileID: 0}
-  prefabPositions: []
-  prefabArenaPositions: []
+  prefabStart: {fileID: 3294651679420139629, guid: 327d2678dc5cf27419fa8fba39e93f9e, type: 3}
+  prefabEnd: {fileID: 3294651679420139629, guid: 327d2678dc5cf27419fa8fba39e93f9e, type: 3}
+  sizePlatform: 45
+  arenaPrefab: {fileID: 3294651679420139629, guid: 327d2678dc5cf27419fa8fba39e93f9e, type: 3}
+  prefabList:
+  - directionCode: 12
+    prefab: {fileID: 1236555767513355504, guid: 001e985561dd4d14fb7e876b98381696, type: 3}
+    yRotation: 0
+  - directionCode: 3
+    prefab: {fileID: 1236555767513355504, guid: 001e985561dd4d14fb7e876b98381696, type: 3}
+    yRotation: 90
+  - directionCode: 10
+    prefab: {fileID: 6685210111429879707, guid: ca8f681031978244183c5238f1726c93, type: 3}
+    yRotation: 0
+  - directionCode: 6
+    prefab: {fileID: 6685210111429879707, guid: ca8f681031978244183c5238f1726c93, type: 3}
+    yRotation: 90
+  - directionCode: 5
+    prefab: {fileID: 6685210111429879707, guid: ca8f681031978244183c5238f1726c93, type: 3}
+    yRotation: 180
+  - directionCode: 9
+    prefab: {fileID: 6685210111429879707, guid: ca8f681031978244183c5238f1726c93, type: 3}
+    yRotation: 270
+  thicketList:
+  - {fileID: 1914034022323532, guid: ba897e0eaa11348408f93e09db7516b3, type: 3}
+  - {fileID: 1985723652664830, guid: 0cab2e30678d4e740a63ef11fbc7b695, type: 3}
+  - {fileID: 1191411374298528, guid: 633041b42b73d4e47b98c0c852c2da6e, type: 3}
+  - {fileID: 1685900236993266, guid: 5b6b0ba9607fd094e8d78f9280a00719, type: 3}
+  - {fileID: 1236438786990982, guid: 8506ad6573b460d48b9ca2059f18bcff, type: 3}
+  - {fileID: 1077528670065304, guid: 71f061e20287b1c43b23f3e90717d8ef, type: 3}
+  - {fileID: 1411569277986264, guid: 346c015c1ef9779428b39f438f4e7b4c, type: 3}
+  - {fileID: 1430902971880156, guid: fe224bf466c1e5f40883ad83a17a6f7b, type: 3}
+  - {fileID: 1867291770119024, guid: 949f6022d76c46549b49eae20a42b356, type: 3}

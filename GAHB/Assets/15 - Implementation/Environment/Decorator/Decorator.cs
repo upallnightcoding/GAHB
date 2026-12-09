@@ -194,7 +194,6 @@ namespace GAHB
 
         public override GameObject GetPrefab()
         {
-
             return (prefab[UnityEngine.Random.Range(0, prefab.Length)]);
         }
     }

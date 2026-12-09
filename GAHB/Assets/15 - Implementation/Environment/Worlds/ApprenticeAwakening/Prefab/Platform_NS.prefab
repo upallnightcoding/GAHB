@@ -45,3 +45,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Platform_NS
   tileFloorPrefab: {fileID: 7836555267565054724, guid: ced4ac289d3f3c045b5ad236cc4d90c1, type: 3}
+  tileEdgeFloorPrefab: {fileID: 7836555267565054724, guid: a34b634c68e32754ba5f6208d0c3bf38, type: 3}

@@ -70,7 +70,6 @@ namespace GAHB
 
                 }
             }
-
         }
 
         private void RenderTestPath(MazeCell mazeCell, PathRenderType pathType)

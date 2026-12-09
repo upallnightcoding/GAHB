@@ -1,16 +1,20 @@
+using GAHB;
 using UnityEngine;
 
 public class TileFloorCntrl : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [SerializeField] private TheAwakeningSO awakeningSO;
+
+    private Decorator decorator = null;
+
+    private DecoratorTemplate dt = null;
+
     void Start()
     {
-        
-    }
+        dt = new DecoratorTemplate(gameObject);
 
-    // Update is called once per frame
-    void Update()
-    {
-        
+        decorator = new MultiPrefabDecorator(awakeningSO.thicketList, 0, 0, 10, 2.0f);
+
+        dt.CreateObject(decorator);
     }
 }

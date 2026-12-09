@@ -15,6 +15,10 @@ namespace GAHB
 
         public GameObject arenaPrefab;
 
+        public GameObject[] thicketList;
+
+        public GameObject[] largeThicketList;
+
         [Serializable]
         public struct PrefabPositionRecord
         {
@@ -25,8 +29,6 @@ namespace GAHB
 
         [SerializeField] private List<PrefabPositionRecord> prefabList = new List<PrefabPositionRecord>();
         //[SerializeField] private List<PrefabPositionRecord> prefabArenaPositions = new List<PrefabPositionRecord>();
-
-        [SerializeField] private List<GameObject> thicketList = new List<GameObject>();
 
         private Dictionary<int, PrefabPositionRecord> prefabPositionDict = null;
         //private Dictionary<int, PrefabPositionRecord> prefabArenaPositionDict = null;

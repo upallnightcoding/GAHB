@@ -17,6 +17,6 @@ public class Platform_Arena : MonoBehaviour
         decorator = new PrefabDecorator(tileFloorPrefab);
         decorator.SetRoationStep(90.0f, 4);
 
-        dt.CreateBoard(decorator, -4, 4, 9, 9);
+        dt.CreateBoard(decorator, -3, 3, 7, 7);
     }
 }

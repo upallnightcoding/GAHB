@@ -66,11 +66,17 @@ namespace GAHB
         public void TraversePath(Action<MazeCell, PathRenderType> mazeCellCB)
         {
             int count = 1;
-            int areaCount = pathStack.Count / 3;
 
             foreach (MazeCell cell in pathStack)
             {
-                PathRenderType type = (count++ % areaCount) == 0 ? PathRenderType.ARENA : PathRenderType.PATH;
+                PathRenderType type = PathRenderType.PATH;
+
+                if ((count == 7) || (count == 14))
+                {
+                    type = PathRenderType.ARENA;
+                }
+
+                count++;
 
                 mazeCellCB(cell, type);
             }
@@ -113,6 +119,7 @@ namespace GAHB
                 {
                     cell.MarkPathAsEnding();
                     prevMazeCell.ForwardPathDirection = prevMazeCell.GetNextMazeCellDir(cell);
+                    cell.BackwardPathDirection = cell.GetNextMazeCellDir(prevMazeCell);
                 } else
                 {
                     cell.MarkAsPath();

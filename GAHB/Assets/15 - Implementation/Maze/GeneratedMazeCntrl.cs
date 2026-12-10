@@ -35,41 +35,58 @@ namespace GAHB
         {
             Vector3 position = new(mazeCell.Col * size, 0.0f, mazeCell.Row * size);
 
-            if (prevMazeCell == null)
+            if (mazeCell.IsPathStartingCell())
             {
-                Instantiate(mazeData.platformStart, position, Quaternion.identity);
+                int directionCode = (int)mazeCell.ForwardPathDirection;
+                float rotation = StartingEndingCellDir(directionCode);
+
+                Instantiate(mazeData.platformStart, position, Quaternion.Euler(0.0f, rotation, 0.0f));
                 prevMazeCell = mazeCell;
+            }
+            else if (mazeCell.IsPathEndingCell())
+            {
+                int directionCode = (int)mazeCell.BackwardPathDirection;
+                float rotation = StartingEndingCellDir(directionCode); 
+
+                Debug.Log($"direction Code: {directionCode}");
+
+                Instantiate(mazeData.platformFinish, position, Quaternion.Euler(0.0f, rotation, 0.0f));
             }
             else
             {
-                if (mazeCell.IsPathEndingCell())
+                int prevDir = (int)mazeCell.BackwardPathDirection;
+                int nextDir = (int)mazeCell.ForwardPathDirection;
+                int directionCode = prevDir + nextDir;
+
+                ApprenticeAwakeningSO.PrefabPositionRecord record;
+
+                switch (pathType)
                 {
-                    Instantiate(mazeData.platformFinish, position, Quaternion.identity);
+                    case PathRenderType.PATH:
+                        record = mazeData.GetPrefab(directionCode);
+                        Instantiate(record.prefab, position, Quaternion.Euler(0.0f, record.yRotation, 0.0f));
+                        break;
+                    case PathRenderType.ARENA:
+                        Instantiate(mazeData.arenaPrefab, position, Quaternion.Euler(0.0f, 0.0f, 0.0f));
+                        break;
                 }
-                else
-                {
-                    ApprenticeAwakeningSO.PrefabPositionRecord record;
-                    int prevDir = (int)mazeCell.BackwardPathDirection;
-                    int nextDir = (int)mazeCell.ForwardPathDirection;
-                    int directionCode = prevDir + nextDir;
 
-                    Debug.Log($"Direction Code: {directionCode}");
-
-                    switch (pathType)
-                    {
-                        case PathRenderType.PATH:
-                        case PathRenderType.ARENA:
-                            record = mazeData.GetPrefab(directionCode);
-                            Instantiate(record.prefab, position, Quaternion.Euler(0.0f, record.yRotation, 0.0f));
-                            break;
-                        //case PathRenderType.ARENA:
-                          //  record = mazeData.GetArenaPrefabPosition(directionCode);
-                            //Instantiate(record.prefab, position, Quaternion.Euler(0.0f, record.yRotation, 0.0f));
-                            //break;
-                    }
-
-                }
             }
+        }
+
+        private float StartingEndingCellDir(int directionCode)
+        {
+            float rotation = 0.0f;
+
+            switch (directionCode)
+            {
+                case 8: rotation = 0.0f; break;
+                case 4: rotation = 180.0f; break;
+                case 2: rotation = 90.0f; break;
+                case 1: rotation = 270.0f; break;
+            } 
+            
+            return rotation;
         }
 
         private void RenderTestPath(MazeCell mazeCell, PathRenderType pathType)

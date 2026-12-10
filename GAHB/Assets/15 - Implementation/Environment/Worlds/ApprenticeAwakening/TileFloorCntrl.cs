@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class TileFloorCntrl : MonoBehaviour
 {
-    [SerializeField] private TheAwakeningSO awakeningSO;
+    [SerializeField] private ApprenticeAwakeningSO awakeningSO;
 
     private Decorator decorator = null;
 

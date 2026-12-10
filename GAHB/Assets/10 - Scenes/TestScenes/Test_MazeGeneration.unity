@@ -661,7 +661,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GAHB.GeneratedMazeCntrl
   mazeCellPrefab: {fileID: 7836555267565054724, guid: ced4ac289d3f3c045b5ad236cc4d90c1, type: 3}
-  mazeData: {fileID: 11400000, guid: b1643e4de2dd440409323d4c40d438f4, type: 2}
+  mazeData: {fileID: 11400000, guid: eb418932d2c74c243833cacf83549c43, type: 2}
 --- !u!4 &1745663094
 Transform:
   m_ObjectHideFlags: 0

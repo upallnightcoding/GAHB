@@ -47,7 +47,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 80fb5d0b3923bf74aa676ff15fadfd03, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TileEdgeFloorCntrl
-  awakeningSO: {fileID: 11400000, guid: b1643e4de2dd440409323d4c40d438f4, type: 2}
+  awakeningSO: {fileID: 11400000, guid: eb418932d2c74c243833cacf83549c43, type: 2}
 --- !u!1001 &3766622268295341361
 PrefabInstance:
   m_ObjectHideFlags: 0

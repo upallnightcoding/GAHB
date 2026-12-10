@@ -4,12 +4,12 @@ using UnityEngine;
 
 namespace GAHB
 {
-    [CreateAssetMenu(fileName = "TheAwakeningSO", menuName = "Scriptable Objects/TheAwakeningSO")]
-    public class TheAwakeningSO : ScriptableObject
+    [CreateAssetMenu(fileName = "ApprenticeAwakeningSO", menuName = "Scriptable Objects/ApprenticeAwakeningSO")]
+    public class ApprenticeAwakeningSO : ScriptableObject
     {
         [Header("World Prefabs ...")]
-        public GameObject prefabStart;
-        public GameObject prefabEnd;
+        public GameObject platformStart;
+        public GameObject platformFinish;
 
         public float sizePlatform;
 
@@ -27,7 +27,7 @@ namespace GAHB
            public float yRotation;
         }
 
-        [SerializeField] private List<PrefabPositionRecord> prefabList = new List<PrefabPositionRecord>();
+        [SerializeField] private List<PrefabPositionRecord> platformPrefabList = new List<PrefabPositionRecord>();
         //[SerializeField] private List<PrefabPositionRecord> prefabArenaPositions = new List<PrefabPositionRecord>();
 
         private Dictionary<int, PrefabPositionRecord> prefabPositionDict = null;
@@ -35,7 +35,7 @@ namespace GAHB
 
         private void OnEnable()
         {
-            prefabPositionDict = CreateDictionary(prefabList);
+            prefabPositionDict = CreateDictionary(platformPrefabList);
         }
 
         private Dictionary<int, PrefabPositionRecord> CreateDictionary(List<PrefabPositionRecord> prefabList)

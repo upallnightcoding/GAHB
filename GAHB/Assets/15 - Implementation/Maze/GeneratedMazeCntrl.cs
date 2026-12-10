@@ -8,7 +8,7 @@ namespace GAHB
     {
         [Header("Parameters")]
         [SerializeField] private GameObject mazeCellPrefab = null;
-        [SerializeField] private TheAwakeningSO mazeData = null;
+        [SerializeField] private ApprenticeAwakeningSO mazeData = null;
 
         private MazeGenerator mazeGenerator = null;
         private CellCntrl prevCellCntrl = null;
@@ -37,18 +37,18 @@ namespace GAHB
 
             if (prevMazeCell == null)
             {
-                Instantiate(mazeData.prefabStart, position, Quaternion.identity);
+                Instantiate(mazeData.platformStart, position, Quaternion.identity);
                 prevMazeCell = mazeCell;
             }
             else
             {
                 if (mazeCell.IsPathEndingCell())
                 {
-                    Instantiate(mazeData.prefabEnd, position, Quaternion.identity);
+                    Instantiate(mazeData.platformFinish, position, Quaternion.identity);
                 }
                 else
                 {
-                    TheAwakeningSO.PrefabPositionRecord record;
+                    ApprenticeAwakeningSO.PrefabPositionRecord record;
                     int prevDir = (int)mazeCell.BackwardPathDirection;
                     int nextDir = (int)mazeCell.ForwardPathDirection;
                     int directionCode = prevDir + nextDir;

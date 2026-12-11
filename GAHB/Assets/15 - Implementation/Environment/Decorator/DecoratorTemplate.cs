@@ -62,6 +62,15 @@ namespace GAHB
             return (this);
         }
 
+        public DecoratorTemplate CreateObjectPos(Decorator decorator, int col, int row)
+        {
+            decorator.SetColRow(col, row, tileSize);
+
+            CreateObject(decorator);
+
+            return (this);
+        }
+
         public DecoratorTemplate CreateObject(Decorator decorator)
         {
             for (int i = 0; i < decorator.GetCount(); i++)

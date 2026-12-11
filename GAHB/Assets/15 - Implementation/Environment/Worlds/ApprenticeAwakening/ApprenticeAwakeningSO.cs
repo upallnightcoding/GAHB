@@ -28,14 +28,15 @@ namespace GAHB
         }
 
         [SerializeField] private List<PrefabPositionRecord> platformPrefabList = new List<PrefabPositionRecord>();
-        //[SerializeField] private List<PrefabPositionRecord> prefabArenaPositions = new List<PrefabPositionRecord>();
+        [SerializeField] private List<PrefabPositionRecord> arenaPrefabList = new List<PrefabPositionRecord>();
 
         private Dictionary<int, PrefabPositionRecord> prefabPositionDict = null;
-        //private Dictionary<int, PrefabPositionRecord> prefabArenaPositionDict = null;
+        private Dictionary<int, PrefabPositionRecord> arenaPrefabListDict = null;
 
         private void OnEnable()
         {
             prefabPositionDict = CreateDictionary(platformPrefabList);
+            arenaPrefabListDict = CreateDictionary(arenaPrefabList);
         }
 
         private Dictionary<int, PrefabPositionRecord> CreateDictionary(List<PrefabPositionRecord> prefabList)
@@ -53,6 +54,20 @@ namespace GAHB
         public PrefabPositionRecord GetPrefab(int directionCode)
         {
             if (prefabPositionDict.TryGetValue(directionCode, out PrefabPositionRecord record))
+            {
+                return new PrefabPositionRecord
+                {
+                    prefab = record.prefab,
+                    yRotation = record.yRotation
+                };
+            }
+
+            return new PrefabPositionRecord();
+        }
+
+        public PrefabPositionRecord GetArenaPrefab(int directionCode)
+        {
+            if (arenaPrefabListDict.TryGetValue(directionCode, out PrefabPositionRecord record))
             {
                 return new PrefabPositionRecord
                 {

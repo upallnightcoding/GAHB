@@ -67,7 +67,8 @@ namespace GAHB
                         Instantiate(record.prefab, position, Quaternion.Euler(0.0f, record.yRotation, 0.0f));
                         break;
                     case PathRenderType.ARENA:
-                        Instantiate(mazeData.arenaPrefab, position, Quaternion.Euler(0.0f, 0.0f, 0.0f));
+                        record = mazeData.GetArenaPrefab(directionCode);
+                        Instantiate(record.prefab, position, Quaternion.Euler(0.0f, record.yRotation, 0.0f));
                         break;
                 }
 

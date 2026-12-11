@@ -63,3 +63,22 @@ MonoBehaviour:
   - directionCode: 9
     prefab: {fileID: 6685210111429879707, guid: ca8f681031978244183c5238f1726c93, type: 3}
     yRotation: 270
+  arenaPrefabList:
+  - directionCode: 12
+    prefab: {fileID: 1521221754246963316, guid: dd37ff6ea56b5b1458a5f20b359d5779, type: 3}
+    yRotation: 0
+  - directionCode: 3
+    prefab: {fileID: 1521221754246963316, guid: dd37ff6ea56b5b1458a5f20b359d5779, type: 3}
+    yRotation: 90
+  - directionCode: 10
+    prefab: {fileID: 5346795326872419110, guid: b0e5a52b8c5344a4998de1624a211ebb, type: 3}
+    yRotation: 0
+  - directionCode: 6
+    prefab: {fileID: 5346795326872419110, guid: b0e5a52b8c5344a4998de1624a211ebb, type: 3}
+    yRotation: 90
+  - directionCode: 5
+    prefab: {fileID: 5346795326872419110, guid: b0e5a52b8c5344a4998de1624a211ebb, type: 3}
+    yRotation: 180
+  - directionCode: 9
+    prefab: {fileID: 5346795326872419110, guid: b0e5a52b8c5344a4998de1624a211ebb, type: 3}
+    yRotation: 270

@@ -513,16 +513,14 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 961739749}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 75bbc327f915a9c468725e309fdf6c68, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TopDownCameraCntrl
-  target: {fileID: 0}
   targetOffset: {x: 0, y: 1, z: 0}
   cameraPitch: 55
   cameraYaw: 0
-  cameraDistance: 12
   fieldOfView: 45
   followSmoothTime: 0.1
   enableZoom: 1

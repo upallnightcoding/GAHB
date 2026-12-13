@@ -2,17 +2,16 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-[RequireComponent(typeof(Camera))]
+//[RequireComponent(typeof(Camera))]
 public class TopDownCameraCntrl : MonoBehaviour
 {
     [Header("Player Target")]
 
-    [SerializeField]
+    //[SerializeField]
     private Transform target;
 
     [SerializeField]
     private Vector3 targetOffset = new Vector3(0f, 1f, 0f);
-
 
     [Header("Camera Settings")]
 
@@ -22,8 +21,8 @@ public class TopDownCameraCntrl : MonoBehaviour
     [SerializeField, Range(0f, 360f)]
     private float cameraYaw = 0f;
 
-    [SerializeField, Min(0.1f)]
-    private float cameraDistance = 12f;
+    //[SerializeField, Min(0.1f)]
+    private float cameraDistance = 14f;
 
     [SerializeField, Range(20f, 90f)]
     private float fieldOfView = 45f;
@@ -75,12 +74,12 @@ public class TopDownCameraCntrl : MonoBehaviour
 
         currentDistance = targetDistance;
 
-        if (target == null)
-        {
-            Debug.LogWarning("Camera target not assigned.", this);
-            enabled = false;
-            return;
-        }
+        //if (target == null)
+        //{
+          //  Debug.LogWarning("Camera target not assigned.", this);
+           // enabled = false;
+           // return;
+        //}
 
         SnapToTarget();
     }
@@ -184,6 +183,11 @@ public class TopDownCameraCntrl : MonoBehaviour
         mainCamera.fieldOfView = fieldOfView;
     }
 
+    public void SetTarget(Transform target)
+    {
+        this.target = target;
+        SnapToTarget();
+    }
 
     public void SnapToTarget()
     {

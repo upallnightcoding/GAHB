@@ -80,7 +80,7 @@ namespace GAHB
                 if (prefab != null)
                 {
                     GameObject go = UnityEngine.Object.Instantiate(prefab, parent.transform);
-                    decorator.SetCntrl(go);
+                    decorator.SetGameObject(go);
 
                     go.transform.localPosition = decorator.GetPosition();
                     go.transform.localRotation = Quaternion.Euler(decorator.GetRotation());

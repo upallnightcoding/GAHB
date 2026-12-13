@@ -113,7 +113,7 @@ namespace GAHB
             return (new Vector3(0.0f, turn, 0.0f));
         }
 
-        public virtual void SetCntrl(GameObject go)
+        public virtual void SetGameObject(GameObject go)
         {
 
         }

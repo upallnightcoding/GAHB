@@ -20,7 +20,27 @@ public class Platform_Start : MonoBehaviour
         dt.CreateObjectPos(decorator, 0, 3);
         dt.CreateObjectPos(decorator, 0, 4);
 
-        decorator = new PrefabDecorator(playerPrefab);
+        decorator = new PlayerDecorator(playerPrefab);
         dt.CreateObjectPos(decorator, 0, 0);
+    }
+}
+
+public class PlayerDecorator : Decorator
+{
+    private GameObject playerPrefab;
+
+    public PlayerDecorator(GameObject playerPrefab)
+    {
+        this.playerPrefab = playerPrefab;
+    }
+
+    public override void SetGameObject(GameObject player)
+    {
+        Camera.main.GetComponent<TopDownCameraCntrl>().SetTarget(player.transform);
+    }
+
+    public override GameObject GetPrefab()
+    {
+        return (playerPrefab);
     }
 }

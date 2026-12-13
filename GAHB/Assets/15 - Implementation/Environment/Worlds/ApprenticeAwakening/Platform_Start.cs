@@ -4,6 +4,7 @@ using UnityEngine;
 public class Platform_Start : MonoBehaviour
 {
     [SerializeField] private GameObject tileFloorPrefab;
+    [SerializeField] private GameObject playerPrefab;
 
     private Decorator decorator = null;
 
@@ -16,6 +17,10 @@ public class Platform_Start : MonoBehaviour
         decorator = new PrefabDecorator(tileFloorPrefab);
         decorator.SetRoationStep(90.0f, 4);
         dt.CreateBoard(decorator, -2, 2, 5, 5);
-        //dt.CreateBoard(decorator, 2, 4, 5, 2);
+        dt.CreateObjectPos(decorator, 0, 3);
+        dt.CreateObjectPos(decorator, 0, 4);
+
+        decorator = new PrefabDecorator(playerPrefab);
+        dt.CreateObjectPos(decorator, 0, 0);
     }
 }

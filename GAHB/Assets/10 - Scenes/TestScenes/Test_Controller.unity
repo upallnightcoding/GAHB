@@ -246,6 +246,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 50, y: -30, z: 0}
+--- !u!4 &237625109 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1779634740733825493, guid: f2e550d33dba10e49b162a9c0cdbd9e8, type: 3}
+  m_PrefabInstance: {fileID: 5035695438423029160}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &961500108
 GameObject:
   m_ObjectHideFlags: 0
@@ -370,6 +375,7 @@ GameObject:
   - component: {fileID: 961739752}
   - component: {fileID: 961739751}
   - component: {fileID: 961739750}
+  - component: {fileID: 961739754}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -495,6 +501,30 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &961739754
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 961739749}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 75bbc327f915a9c468725e309fdf6c68, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TopDownCameraCntrl
+  target: {fileID: 237625109}
+  targetOffset: {x: 0, y: 1, z: 0}
+  cameraPitch: 55
+  cameraYaw: 0
+  cameraDistance: 12
+  fieldOfView: 45
+  followSmoothTime: 0.1
+  enableZoom: 1
+  minZoomDistance: 6
+  maxZoomDistance: 20
+  zoomSpeed: 1.5
+  zoomSmoothTime: 0.15
 --- !u!1001 &5035695438423029160
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -507,10 +537,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
-    - target: {fileID: 1513753124234757371, guid: f2e550d33dba10e49b162a9c0cdbd9e8, type: 3}
-      propertyPath: cameraTransform
-      value: 
-      objectReference: {fileID: 961739753}
     - target: {fileID: 1779634740733825493, guid: f2e550d33dba10e49b162a9c0cdbd9e8, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

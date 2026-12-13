@@ -14,7 +14,8 @@ public class PlayerMovementCntrl : MonoBehaviour
     [SerializeField] private float gravity = -9.81f;
 
     [Header("Camera Settings")]
-    [SerializeField] private Transform cameraTransform;
+    //[SerializeField] 
+    private Transform cameraTransform = null;
 
     private CharacterController characterController;
     private InputSystem_Actions inputActions;
@@ -102,7 +103,7 @@ public class PlayerMovementCntrl : MonoBehaviour
 
         // Physically move the player.
         characterController.Move(
-            movement * Time.deltaTime
+            movement * 1.5f * Time.deltaTime
         );
     }
 

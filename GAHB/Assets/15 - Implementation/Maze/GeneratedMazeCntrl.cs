@@ -16,6 +16,8 @@ namespace GAHB
 
         private float size;
 
+        private float sealevel = 0.0f;
+
         void Start()
         {
             size = mazeData.sizePlatform;
@@ -33,7 +35,7 @@ namespace GAHB
 
         private void GenerateWorld(MazeCell mazeCell, PathRenderType pathType)
         {
-            Vector3 position = new(mazeCell.Col * size, 0.0f, mazeCell.Row * size);
+            Vector3 position = new(mazeCell.Col * size, sealevel, mazeCell.Row * size);
 
             if (mazeCell.IsPathStartingCell())
             {
@@ -47,8 +49,6 @@ namespace GAHB
             {
                 int directionCode = (int)mazeCell.BackwardPathDirection;
                 float rotation = StartingEndingCellDir(directionCode); 
-
-                Debug.Log($"direction Code: {directionCode}");
 
                 Instantiate(mazeData.platformFinish, position, Quaternion.Euler(0.0f, rotation, 0.0f));
             }
@@ -69,6 +69,7 @@ namespace GAHB
                     case PathRenderType.ARENA:
                         record = mazeData.GetArenaPrefab(directionCode);
                         Instantiate(record.prefab, position, Quaternion.Euler(0.0f, record.yRotation, 0.0f));
+                        sealevel += 4.3f;
                         break;
                 }
 

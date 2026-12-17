@@ -21,7 +21,7 @@ public class TopDownCameraCntrl : MonoBehaviour
     [SerializeField, Range(0f, 360f)]
     private float cameraYaw = 0f;
 
-    //[SerializeField, Min(0.1f)]
+    //[SerializeField]
     private float cameraDistance = 14f;
 
     [SerializeField, Range(20f, 90f)]

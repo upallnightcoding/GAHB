@@ -10,9 +10,8 @@ public class PlayerAnimationEvents : MonoBehaviour
         weapon = GetComponent<WeaponsCntrl>();
 
     }
-   public void WeaponFire()
+   public void TriggerLiteAttackEvent()
     {
-        Debug.Log("Player Animation Event Weapon Fire ...");
-        weapon.Attack_Lite();
+        weapon.TriggerLiteAttack();
     }
 }

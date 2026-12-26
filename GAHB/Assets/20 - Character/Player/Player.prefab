@@ -269,7 +269,7 @@ Transform:
   m_GameObject: {fileID: 835279942157038953}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.004, y: 0.337, z: 0.371}
+  m_LocalPosition: {x: 0.004, y: 0.809, z: -0.011}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -631,7 +631,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57fa290b40e1809478ca5e44f84e88d4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GAHB.StaffCntrl
-  projectilePrefab: {fileID: 1367524025346344, guid: 217413ce35dd8034e9198a86f94f9171, type: 3}
+  projectilePrefab: {fileID: 1367524025346344, guid: 8dac991195b77b144b044751d80ab4b3, type: 3}
   castPoint: {fileID: 835279942157038953}
 --- !u!114 &5968681089588080062
 MonoBehaviour:

@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro.Examples;
 using UnityEngine;
 
@@ -8,6 +9,8 @@ namespace GAHB
         [SerializeField] private GameObject projectilePrefab;
         [SerializeField] private GameObject castPoint;
 
+        private Animator animator;
+
         private void Awake()
         { 
 
@@ -15,7 +18,7 @@ namespace GAHB
          
         private void Start() 
         {
-
+            animator = GetComponent<Animator>();
         }
 
         private void Update() 
@@ -23,13 +26,9 @@ namespace GAHB
 
         }
 
-        public void Attack_Lite()
+        public void TriggerLiteAttack()
         {
-            GameObject go = Instantiate(
-                projectilePrefab,
-                castPoint.transform.position,
-                transform.rotation
-            );
+            StartCoroutine(AutomaticFirer());
         }
 
         public void Attack_Medium()
@@ -40,6 +39,22 @@ namespace GAHB
         public void Attack_Heavy()
         {
 
+        }
+
+        private IEnumerator AutomaticFirer()
+        {
+            int count = 0;
+
+            while (count++ < 10)
+            {
+                GameObject go = Instantiate(
+                    projectilePrefab,
+                    castPoint.transform.position,
+                    transform.rotation
+                );
+
+                yield return new WaitForSeconds(0.2f);
+            }
         }
     }
 }

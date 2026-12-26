@@ -16,9 +16,9 @@ namespace GAHB
 
         }
 
-        public void Attack_Lite()
+        public void TriggerLiteAttack()
         {
-            weapon.Attack_Lite();
+            weapon.TriggerLiteAttack();
         }
 
         public void Attack_Medium()
@@ -34,7 +34,7 @@ namespace GAHB
 
     public interface WeaponIf
     {
-        public void Attack_Lite();
+        public void TriggerLiteAttack();
         public void Attack_Medium();
         public void Attack_Heavy();
     }

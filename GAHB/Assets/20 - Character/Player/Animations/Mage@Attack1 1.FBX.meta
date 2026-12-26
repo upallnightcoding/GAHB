@@ -524,8 +524,8 @@ ModelImporter:
       bodyMask: 01000000010000000100000001000000010000000100000001000000010000000100000001000000010000000100000001000000
       curves: []
       events:
-      - time: 0.45714286
-        functionName: WeaponFire
+      - time: 0.45479545
+        functionName: TriggerLiteAttackEvent
         data: 
         objectReferenceParameter: {instanceID: 0}
         floatParameter: 0

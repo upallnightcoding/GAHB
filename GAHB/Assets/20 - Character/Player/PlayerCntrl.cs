@@ -8,10 +8,13 @@ namespace GAHB
 
         private WeaponsCntrl weapon = null;
 
+        private Animator animator;
+
         private void Start()
         {
             inputReader = GetComponent<InputReaderCntrl>();
             weapon = GetComponent<WeaponsCntrl>();
+            animator = GetComponent<Animator>();
         }
 
         private void Update()
@@ -24,7 +27,7 @@ namespace GAHB
             switch (inputReader.inputActionButton)
             {
                 case InputActionButton.ATTACK_LITE:
-                    weapon.Attack_Lite();
+                    StateAttackLite();
                     break;
                 case InputActionButton.START_CROUCH:
                     Debug.Log($"Start Crouch ... ");
@@ -33,6 +36,11 @@ namespace GAHB
                     Debug.Log($"End Crouch ... ");
                     break;
             }
+        }
+
+        private void StateAttackLite()
+        {
+            animator.SetTrigger("TriggerLiteAttack");
         }
     }
 }

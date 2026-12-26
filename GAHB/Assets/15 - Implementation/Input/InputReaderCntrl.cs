@@ -45,8 +45,6 @@ namespace GAHB
             {
                 inputActionButton = InputActionButton.NONE;
             }
-
-            ;
         }
 
         public void OnAttack(InputAction.CallbackContext context)
@@ -112,7 +110,7 @@ namespace GAHB
 
         private void OnDestroy()
         {
-            inputActions.Dispose();
+            inputActions.Dispose(); 
         }
 
         private void OnEnable()

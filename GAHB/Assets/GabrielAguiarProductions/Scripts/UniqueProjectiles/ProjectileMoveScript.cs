@@ -143,8 +143,7 @@ public class ProjectileMoveScript : MonoBehaviour {
 	}
 
 	public IEnumerator DestroyParticle (float waitTime) {
-
-		if (transform.childCount > 0 && waitTime != 0) {
+        if (transform.childCount > 0 && waitTime != 0) {
 			List<Transform> tList = new List<Transform> ();
 
 			foreach (Transform t in transform.GetChild(0).transform) {

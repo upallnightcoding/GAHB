@@ -45,7 +45,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a49d6d796412a234abc8804cd4838dd9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileCntrl
-  projectilePrefab: {fileID: 6729598477372940667, guid: e89a143ebe8f2974da32809ffdb70f67, type: 3}
+  projectileSO: {fileID: 11400000, guid: 0a38a0d67d8b81949aac2330d7682b36, type: 2}
 --- !u!54 &8802665732317748490
 Rigidbody:
   m_ObjectHideFlags: 0

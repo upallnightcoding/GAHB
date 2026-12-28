@@ -9,7 +9,7 @@ public class ProjectileCntrl : MonoBehaviour
     {
         GameObject go = Instantiate(
             projectileSO.projectilePrefab, 
-            gameObject.transform.forward, 
+            gameObject.transform.position, 
             Quaternion.identity
         );
 

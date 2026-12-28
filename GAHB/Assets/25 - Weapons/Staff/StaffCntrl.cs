@@ -8,6 +8,7 @@ namespace GAHB
     {
         [SerializeField] private GameObject projectilePrefab;
         [SerializeField] private GameObject castPoint;
+        [SerializeField] private GameObject player;
 
         private Animator animator;
 
@@ -44,16 +45,22 @@ namespace GAHB
         private IEnumerator AutomaticFirer()
         {
             int count = 0;
+            Quaternion rotation = player.transform.rotation;
+            Vector3 position = castPoint.transform.position;
 
-            while (count++ < 10)
+            while (count < 3)
             {
                 GameObject go = Instantiate(
                     projectilePrefab,
-                    castPoint.transform.position,
-                    transform.rotation
+                    position,
+                    Quaternion.identity
                 );
 
+                go.transform.rotation = rotation;   
+
                 yield return new WaitForSeconds(0.2f);
+
+                count++;
             }
         }
     }

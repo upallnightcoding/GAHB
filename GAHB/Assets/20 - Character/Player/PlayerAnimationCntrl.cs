@@ -22,7 +22,8 @@ namespace GAHB
         [Header("Movement Settings")]
         [SerializeField] private float rotationSpeed = 720.0f;
         [SerializeField] private float gravity = -20.0f;
-        [SerializeField] private Transform cameraTransform;
+
+        private Transform cameraTransform;
 
         private Animator animator;
         private CharacterController characterController;
@@ -32,33 +33,17 @@ namespace GAHB
 
         private InputReaderCntrl inputReader;
 
-        private static readonly int SpeedHash =
-            Animator.StringToHash("Speed");
+        private static readonly int SpeedHash = Animator.StringToHash("Speed");
 
         private void Awake()
         {
-            animator = GetComponent<Animator>();
-            characterController = GetComponent<CharacterController>();
-            inputReader = GetComponent<InputReaderCntrl>();
+            animator                = GetComponent<Animator>();
+            characterController     = GetComponent<CharacterController>();
+            inputReader             = GetComponent<InputReaderCntrl>();
 
             animator.applyRootMotion = true;
 
-            //if (cameraTransform == null && Camera.main != null)
-            //{
-                cameraTransform = Camera.main.transform;
-            //}
-        }
-
-        private void OnEnable()
-        {
-            //moveAction.action.Enable();
-            //runAction.action.Enable();
-        }
-
-        private void OnDisable()
-        {
-            //moveAction.action.Disable();
-            //runAction.action.Disable();
+            cameraTransform = Camera.main.transform;
         }
 
         private void Update()
@@ -71,7 +56,6 @@ namespace GAHB
 
         private void ReadPlayerInput()
         {
-            //moveInput = moveAction.action.ReadValue<Vector2>();
             moveInput = inputReader.move;
         }
 

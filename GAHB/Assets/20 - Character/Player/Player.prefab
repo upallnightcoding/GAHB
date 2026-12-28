@@ -394,9 +394,9 @@ Animator:
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: 9ad76de1617627d45ba4fa8ddf255af4, type: 3}
   m_Controller: {fileID: 9100000, guid: 37404e45ab688ec4ebdf73d02889fb8c, type: 2}
-  m_CullingMode: 1
+  m_CullingMode: 0
   m_UpdateMode: 0
-  m_ApplyRootMotion: 0
+  m_ApplyRootMotion: 1
   m_LinearVelocityBlending: 0
   m_StabilizeFeet: 0
   m_AnimatePhysics: 0
@@ -567,13 +567,13 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1261430513165697852}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 783be6b7ef700ee4091ba518a1f54dc0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerMovementCntrl
-  walkSpeed: 2
-  runSpeed: 6
+  walkSpeed: 5
+  runSpeed: 15
   acceleration: 15
   deceleration: 20
   rotationSpeed: 720
@@ -590,9 +590,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96fd5df9a6ce97448a8300ba0de41fd6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimationCntrl
-  animator: {fileID: 4214425970378792711}
-  animationSmoothTime: 0.1
-  idleThreshold: 0.05
+  walkSpeed: 10
+  runSpeed: 1
+  animationDamping: 0.15
+  rotationSpeed: 720
+  gravity: -20
+  cameraTransform: {fileID: 0}
 --- !u!114 &63653407833715891
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -607,6 +610,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::InputReaderCntrl
   onAttackSw: 0
   inputActionButton: 0
+  move: {x: 0, y: 0}
 --- !u!114 &3391322180166367002
 MonoBehaviour:
   m_ObjectHideFlags: 0

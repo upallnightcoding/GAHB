@@ -12,6 +12,8 @@ namespace GAHB
 
         public InputActionButton inputActionButton;
 
+        public Vector2 move = Vector2.zero;
+
         private void Awake()
         {
             inputActions = new InputSystem_Actions();
@@ -21,16 +23,15 @@ namespace GAHB
             inputActions.Player.AddCallbacks(this);
 
             inputActionButton = InputActionButton.NONE;
-    }
+        }
 
-    void Start()
+        void Start()
         {
 
         }
 
         void Update()
         {
-            //onAttackSw = false;
             if (inputActions.Player.Attack.WasPressedThisFrame())
             {
                 inputActionButton = InputActionButton.ATTACK_LITE;
@@ -45,6 +46,8 @@ namespace GAHB
             {
                 inputActionButton = InputActionButton.NONE;
             }
+
+            move = inputActions.Player.Move.ReadValue<Vector2>();
         }
 
         public void OnAttack(InputAction.CallbackContext context)

@@ -7,7 +7,7 @@ namespace GAHB
     {
         [Header("Movement Settings")]
         [SerializeField] private float walkSpeed = 2f;
-        [SerializeField] private float runSpeed = 6f;
+        [SerializeField] private float runSpeed = 1.0f;
         [SerializeField] private float acceleration = 15f;
         [SerializeField] private float deceleration = 20f;
         [SerializeField] private float rotationSpeed = 720f;
@@ -15,25 +15,20 @@ namespace GAHB
         [Header("Gravity Settings")]
         [SerializeField] private float gravity = -9.81f;
 
-        [Header("Camera Settings")]
-        //[SerializeField] 
         private Transform cameraTransform = null;
 
-        private CharacterController characterController;
-        private InputSystem_Actions inputActions;
+        private CharacterController charCntrl;
+        private InputReaderCntrl inputReader;
 
         private Vector3 horizontalVelocity;
         private float verticalVelocity;
 
         private void Awake()
         {
-            characterController =
-                GetComponent<CharacterController>();
+            charCntrl = GetComponent<CharacterController>();
+            inputReader = GetComponent<InputReaderCntrl>();
 
-            inputActions = new InputSystem_Actions();
-
-            if (cameraTransform == null && Camera.main != null)
-                cameraTransform = Camera.main.transform;
+            cameraTransform = Camera.main.transform;
         }
 
         private void Update()
@@ -43,11 +38,72 @@ namespace GAHB
 
         private void ProcessMovement()
         {
-            // Read keyboard or gamepad input.
-            Vector2 input = inputActions
-                .Player.Move.ReadValue<Vector2>();
+            Vector2 input = inputReader.move;
 
-            input = Vector2.ClampMagnitude(input, 1f);
+            Vector3 direction = GetMovementDirection(input);
+
+            float targetSpeed = direction.magnitude;
+
+            float movementSpeed = (targetSpeed >= 0.5f) ? runSpeed : walkSpeed;
+            Debug.Log($"Target Speed: {targetSpeed}, Movement Speed: {movementSpeed}");
+
+            Vector3 targetVelocity = direction * targetSpeed;
+
+            //bool isRunning = Keyboard.current != null && Keyboard.current.leftShiftKey.isPressed;
+
+            //float targetSpeed = direction.magnitude * runSpeed;
+
+            //Vector3 targetVelocity = direction * targetSpeed;
+
+            // Apply acceleration or deceleration.
+            /*float changeRate = input.sqrMagnitude > 0.001f
+                ? acceleration
+                : deceleration;
+
+            horizontalVelocity = Vector3.MoveTowards(
+                horizontalVelocity,
+                targetVelocity,
+                changeRate * Time.deltaTime
+            );*/
+
+            // Rotate the player toward movement.
+            if (direction.sqrMagnitude > 0.001f)
+            {
+                Quaternion targetRotation =
+                    Quaternion.LookRotation(direction);
+
+                transform.rotation =
+                    Quaternion.RotateTowards(
+                        transform.rotation,
+                        targetRotation,
+                        rotationSpeed * Time.deltaTime
+                    );
+            }
+
+            // Apply gravity.
+            if (charCntrl.isGrounded &&
+                verticalVelocity < 0f)
+            {
+                verticalVelocity = -2f;
+            }
+
+            verticalVelocity += gravity * Time.deltaTime;
+
+            // Combine horizontal and vertical velocity.
+            //Vector3 movement = horizontalVelocity;
+            Vector3 movement = targetVelocity;
+
+            movement.y = verticalVelocity;
+
+            // Physically move the player.
+            //charCntrl.Move(
+              //  movement * movementSpeed * Time.deltaTime
+            //);
+        }
+
+        private void xxxProcessMovement()
+        {
+            Vector2 input = Vector2.ClampMagnitude(inputReader.move, 1f);
 
             // Calculate camera-relative direction.
             Vector3 direction = GetMovementDirection(input);
@@ -90,7 +146,7 @@ namespace GAHB
             }
 
             // Apply gravity.
-            if (characterController.isGrounded &&
+            if (charCntrl.isGrounded &&
                 verticalVelocity < 0f)
             {
                 verticalVelocity = -2f;
@@ -104,18 +160,13 @@ namespace GAHB
             movement.y = verticalVelocity;
 
             // Physically move the player.
-            characterController.Move(
-                movement * 1.5f * Time.deltaTime
-            );
+            //charCntrl.Move(
+              //  movement * 1.5f * Time.deltaTime
+            //);
         }
 
         private Vector3 GetMovementDirection(Vector2 input)
         {
-            if (cameraTransform == null)
-            {
-                return new Vector3(input.x, 0f, input.y);
-            }
-
             Vector3 forward = cameraTransform.forward;
             Vector3 right = cameraTransform.right;
 
@@ -129,21 +180,6 @@ namespace GAHB
                 forward * input.y + right * input.x,
                 1f
             );
-        }
-
-        private void OnEnable()
-        {
-            inputActions.Enable();
-        }
-
-        private void OnDisable()
-        {
-            inputActions.Disable();
-        }
-
-        private void OnDestroy()
-        {
-            inputActions.Dispose();
         }
     }
 }

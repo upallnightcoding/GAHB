@@ -12,5 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 99f80a885f8761142b6b021c6c0090f8, type: 3}
   m_Name: Projectile_X100
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileSO
-  projectilePrefab: {fileID: 1367524025346344, guid: 1e60a0b315c7f18409201a25ba58f7aa, type: 3}
+  projectilePrefab: {fileID: 1367524025346344, guid: 217413ce35dd8034e9198a86f94f9171, type: 3}
   force: 100

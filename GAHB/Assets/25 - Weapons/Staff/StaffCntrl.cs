@@ -48,7 +48,7 @@ namespace GAHB
             Quaternion rotation = player.transform.rotation;
             Vector3 position = castPoint.transform.position;
 
-            while (count < 3)
+            while (count < 1)
             {
                 GameObject go = Instantiate(
                     projectilePrefab,
